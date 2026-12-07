@@ -15,7 +15,7 @@ async def lifespan(app: FastAPI):
     log.info("Model ready.")
     yield
 
-app = FastAPI(title="E-commerce Return Prediction API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="E-commerce Return Prediction API", version="2.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 @app.middleware("http")
@@ -48,4 +48,7 @@ def predict_batch(payload: BatchRequest):
     try:
         return [PredictionOut(**r) for r in get_model().predict([o.model_dump() for o in payload.orders])]
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e))s
+@app.get("/version", tags=["ops"])
+def version():
+    return {"version": app.version, "status": "stable", "new_feature": True}

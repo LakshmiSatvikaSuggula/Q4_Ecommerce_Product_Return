@@ -39,3 +39,8 @@ def test_predict_invalid_data():
     }
     response = client.post("/predict", json=payload)
     assert response.status_code == 422 # Unprocessable Entity
+def test_version_endpoint():
+    response = client.get("/version")
+    assert response.status_code == 200
+    assert response.json()["version"] == "2.0.0"
+    assert response.json()["new_feature"] is True
