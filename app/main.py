@@ -48,7 +48,7 @@ def predict_batch(payload: BatchRequest):
     try:
         return [PredictionOut(**r) for r in get_model().predict([o.model_dump() for o in payload.orders])]
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))s
+        raise HTTPException(status_code=500, detail=str(e))
 @app.get("/version", tags=["ops"])
 def version():
     return {"version": app.version, "status": "stable", "new_feature": True}
